@@ -1,60 +1,83 @@
 # JSON Email Signature
 
-This project has a single source of truth: [signature.html](./signature.html).
+A compact HTML email signature designed to look like a formatted JSON object.
 
-The signature is meant to be edited there, opened in a browser, and then copied as rendered content into Gmail. There are no generators or intermediate files in the current setup.
+Instead of using a traditional contact-card layout, this template presents profile data as a small code-like block, with highlighted keys, nested structure, and a visual hierarchy that still works in constrained email clients.
 
-## Workflow
+## Preview
 
-1. Open `signature.html` in your editor and update the data.
-2. Open the same file in your browser.
-3. Copy the rendered signature, not the HTML source.
-4. Go to `Gmail > Settings > See all settings > Signature`.
-5. Remove the old signature, paste the new one, and save the changes.
-6. Send yourself a test email and review it on both desktop and mobile.
+![JSON email signature preview](assets/preview-json-email-signature.png)
 
-## Important
+## What This Project Is
 
-Gmail does not treat pasted HTML as source code. It only accepts rendered rich content.
+This repository contains a single HTML signature template with a JSON-inspired presentation.
 
-That is why the correct workflow is not to paste the markup itself, but to open `signature.html`, preview the signature in the browser, and copy it as it appears on screen.
+It is meant to be:
 
-## If your changes do not show up
+- edited directly as a standalone file;
+- previewed in the browser;
+- copied as rendered rich content into an email signature editor.
 
-In most cases one of these two things is happening:
+The goal is not to generate signatures from code at runtime. The goal is to keep one simple, portable source file that can be customized quickly and reused across email clients that accept formatted signatures.
 
-- the browser is still showing a cached version;
-- Gmail still has the previous signature pasted in its editor.
+## Design Direction
 
-Try this:
+The signature is built around three ideas:
 
-1. Close the browser tab where you opened `signature.html`.
-2. Open the file again.
-3. If it still looks outdated, reload with `Ctrl+F5`.
-4. Copy the signature again.
-5. In Gmail, delete the previous signature before pasting the new one.
+- a profile header with avatar, name, and role;
+- a JSON-like contact block with indentation and nested fields;
+- a restrained palette that remains legible in both light and dark environments.
 
-## Design notes
+The current layout places the avatar at the top so the JSON block can use the full width below it. That tradeoff improves readability on mobile and avoids the common issue where narrow email clients push fields into awkward line breaks.
 
-The signature uses tables and inline styles because that tends to hold up better across email clients such as Gmail, Outlook, and Apple Mail.
+## Why The Markup Looks Old-School
 
-The content block is intentionally styled like a JSON object, with braces, indentation, and highlighted keys. If you add or remove fields, keep that structure intact so the signature stays readable.
+Email signatures still benefit from conservative HTML.
 
-The profile image, name, and role sit at the top so the JSON block can use the full available width underneath. That makes the mobile version more stable without relying on responsive email behavior.
+This template uses:
 
-## Photo or avatar
+- tables for layout;
+- inline styles for presentation;
+- simple spacing and typography rules;
+- public image URLs for the avatar.
 
-The profile image works best when it comes from a public `https://` URL.
+That is intentional. A signature can look clean while still being built with the kind of markup that survives Gmail, Outlook, Apple Mail, and similar clients more reliably.
 
-Recommended setup:
+## Customization
 
-- use a square image;
-- keep it at `72x72`;
-- keep `border-radius: 36px` if you want the circular crop;
-- if the image only exists on your local machine, it may display in the browser but not survive when pasted into Gmail.
+All edits happen in [signature.html](./signature.html).
 
-## Mobile behavior
+The parts you will usually change are:
 
-The layout is intentionally narrow and simple so it can survive small screens and email client quirks more consistently.
+- avatar image URL;
+- name and role;
+- contact values inside the JSON block;
+- color palette;
+- spacing and font sizes.
 
-The real test is not the Gmail signature editor. The real test is sending yourself an email and opening it on your phone.
+If you add or remove fields, keep the JSON rhythm intact. The design depends on indentation, braces, commas, and key/value contrast to read well at a glance.
+
+## Usage
+
+1. Open `signature.html` in your editor.
+2. Update the avatar, personal data, and links.
+3. Open the same file in a browser.
+4. Copy the rendered signature, not the HTML source.
+5. Paste it into the signature editor of your email client.
+6. Send yourself a test email and review the result on desktop and mobile.
+
+## Notes
+
+- Rich signature editors usually expect rendered content, not raw HTML pasted as source.
+- If the avatar should persist correctly after pasting, use a public `https://` image URL.
+- If your changes do not show up immediately, reload the local HTML file and replace the previous signature instead of pasting over it.
+- Some email clients may shift colors slightly in dark mode, so contrast matters more than exact brand color fidelity.
+
+## Project Structure
+
+```txt
+assets/
+  preview-json-email-signature.png
+README.md
+signature.html
+```
